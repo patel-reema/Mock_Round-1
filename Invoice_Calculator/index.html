@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Calculation</title>
+</head>
+
+<body>
+    <form action="" onsubmit="return addProduct()">
+        <input type="number" hidden>
+        Product name: <input type="text" id="pdtName" placeholder="Enter product name"><br><br>
+        Product Quantity: <input type="number" id="pdtQuantity" placeholder="Enter product quantity"><br><br>
+        Product Price (per unit): <input type="number" id="pdtPrice" placeholder="Enter product price"><br><br>
+        Discount (%): <input type="number" id="pdtDis" placeholder="Add discount"><br><br>
+        <input type="submit" value="Add Product">
+    </form>
+
+    <br><br><br><br>
+
+    <table border="1">
+        <tr>
+            <td style="padding: 5px;">No.</td>
+            <td>Product Name</td>
+            <td>Product Quantity</td>
+            <td>Product Price (per unit)</td>
+            <td>Product Discount</td>
+        </tr>
+        <tr>
+            <td style="padding: 5px;" id="no."></td>
+            <td id="name"></td>
+            <td id="quantity"></td>
+            <td id="price"></td>
+            <td id="discount"></td>
+        </tr>
+    </table>
+
+
+    <script>
+        function addProduct() {
+            var pdtName = document.getElementById('pdtName').value;
+            var pdtQuantity = Number(document.getElementById('pdtQuantity').value);
+            var pdtPrice = Number(document.getElementById('pdtPrice').value);
+            var pdtDis = Number(document.getElementById('pdtDis').value);
+
+            let pdtTotal = pdtQuantity * pdtPrice;
+            let disPrice = pdtPrice * (1 - (pdtDis * 100));
+
+            document.getElementById('name').innerHTML = pdtName;
+            document.getElementById('quantity').innerHTML = pdtQuantity;
+            document.getElementById('price').innerHTML = pdtPrice;
+            document.getElementById('discount').innerHTML = pdtDis + "%";
+
+            return false;
+
+        }
+    </script>
+
+</body>
+
+</html>
